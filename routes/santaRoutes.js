@@ -19,15 +19,17 @@ router.post("/register", upload.single("santaPic"), async (req, res) => {
     if (!req.file) {
       return res.status(400).json({ error: "Portrait missing." });
     }
+const newSanta = new Santa({
+  santaName: req.body.santaName,
+  collegeName: req.body.collegeName,
 
-    const newSanta = new Santa({
-      santaName: req.body.santaName,
-      collegeName: req.body.collegeName,
-      phone_number: req.body.phone_number,
-      instagram_id: req.body.instagram_id,
-      santaPic: req.file.path,       // Cloudinary URL
-      santaPicId: req.file.filename  // Cloudinary public_id
-    });
+  phone_number: req.body.phone_number?.trim() || "",   // ✅ empty string
+  instagram_id: req.body.instagram_id?.trim() || "",   // ✅ empty string
+
+  santaPic: req.file.path,       
+  santaPicId: req.file.filename  
+});
+
 
     await newSanta.save();
     res.status(201).json(newSanta);
