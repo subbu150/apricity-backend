@@ -4,8 +4,17 @@ const santaSchema = new mongoose.Schema({
   santaName: { type: String, required: true, trim: true },
   collegeName: { type: String, required: true, trim: true },
 
-  phone_number: { type: String, required: true, trim: true }, 
-  instagram_id: { type: String, trim: true },
+  phone_number: { 
+    type: String, 
+    trim: true, 
+    default: ""       // ✅ optional
+  }, 
+
+  instagram_id: { 
+    type: String, 
+    trim: true, 
+    default: ""       // ✅ optional
+  },
 
   santaPic: { type: String, required: true }, // Cloudinary URL
 

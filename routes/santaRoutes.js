@@ -23,8 +23,8 @@ const newSanta = new Santa({
   santaName: req.body.santaName,
   collegeName: req.body.collegeName,
 
-  phone_number: req.body.phone_number?.trim() || "",   // ✅ empty string
-  instagram_id: req.body.instagram_id?.trim() || "",   // ✅ empty string
+  phone_number: req.body.phone_number?.trim() || "",   
+  instagram_id: req.body.instagram_id?.trim() || "",   
 
   santaPic: req.file.path,       
   santaPicId: req.file.filename  
